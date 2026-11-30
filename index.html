@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Abárzuza</title>
+<meta name="description" content="Fernando Abárzuza, predoctoral researcher in infrared detectors and astronomical instrumentation at IFAE, Barcelona.">
+<style>
+/* Equity (body), Concourse Caps C4 (headings) and Concourse (links, labels, highlights) by MB Type. Concourse 400 = T3, 500 = T4. */
+@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Concourse"; src: url("fonts/concourse_t3_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Equity Caps"; src: url("fonts/equity_caps_b_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Concourse Caps"; src: url("fonts/concourse_c4_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Concourse"; src: url("fonts/concourse_t4_regular.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+/* Layout: fixed left sidebar (photo, name, menu); reading column on the right. Stacks to one column on phones. */
+:root {
+  --paper: #F5F6F8;
+  --side: #ECEEF2;
+  --ink: #1D2331;
+  --muted: #5D6575;
+  --rule: #D7DBE2;
+  --accent: #A3142F;      /* infrared red: links, active menu item, detector bands */
+  --band: rgba(163, 20, 47, .14);
+  --tint: #DFE3E9;
+  --serif: "Equity", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --caps: "Concourse Caps", "Concourse", "Avenir Next", "Segoe UI", sans-serif;
+  --sans: "Concourse", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --sidebar: 17rem;
+  --measure: 40rem;
+  color-scheme: light only;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  font-synthesis: none;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+a { font-family: var(--sans); font-weight: 500; font-size: .92em; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0; }
+
+.layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  background: var(--side);
+  border-right: 1px solid var(--rule);
+  padding: 2.75rem 2rem 2rem;
+  display: flex; flex-direction: column; gap: 2rem;
+}
+.ident { display: grid; gap: 1.1rem; }
+.portrait { margin: 0; width: 100%; max-width: 11.5rem; aspect-ratio: 4 / 5; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.portrait .placeholder {
+  font-family: var(--sans);
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 2.2rem; font-weight: 400; letter-spacing: .04em;
+}
+.sidebar h1 { margin: 0; font-family: "Equity Caps", var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.15; letter-spacing: .02em; text-transform: lowercase; text-wrap: balance; }
+.role { margin-top: .45rem; font-family: var(--sans); font-size: .92rem; line-height: 1.45; color: var(--muted); }
+
+.menu { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.menu a {
+  display: block;
+  padding: .28rem 0 .28rem .9rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.menu a:hover { color: var(--ink); }
+.menu a[aria-current="true"] { color: var(--ink); font-weight: 500; border-left-color: var(--accent); }
+
+.side-links { margin-top: auto; display: grid; gap: .2rem; font-size: 1rem; }
+.side-links a { font-weight: 400; }
+.side-links a { color: var(--muted); text-decoration: none; }
+.side-links a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Content column */
+.content { padding: 4.5rem clamp(1.25rem, 5vw, 4.5rem) 0; max-width: calc(var(--measure) + 9rem); }
+.lede {
+  max-width: 34rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.7rem);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* Wavelength ruler: log scale, 0.4–20 µm; x% = 100·log(λ/0.4)/log(50) */
+.spectrum { margin: 2.75rem 0 3rem; }
+.ruler { position: relative; height: 7rem; }
+.axis { position: absolute; left: 0; right: 0; top: 5rem; border-top: 1px solid var(--muted); }
+.visible {
+  position: absolute; top: calc(5rem - 1px); height: 3px; left: 0; width: 14.3%;
+  background: linear-gradient(90deg, #6b4fd8, #2f7fe0, #2fae6a, #e4c22a, #e8742a, #d23a2a);
+  opacity: .85;
+}
+.band { position: absolute; height: 1.15rem; left: 17.72%; background: var(--band); border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.band.swir { top: 1.2rem; width: calc(46.84% - 17.72%); }
+.band.vlwir { top: 3.6rem; width: calc(94.30% - 17.72%); }
+.blabel { position: absolute; left: 17.72%; font-family: var(--sans); font-size: .82rem; line-height: 1.2; white-space: nowrap; color: var(--ink); }
+.blabel.swir { top: 0; }
+.blabel.vlwir { top: 2.4rem; }
+.blabel.vis { left: 0; top: 3.85rem; color: var(--muted); }
+.tick { position: absolute; top: 5rem; height: .45rem; border-left: 1px solid var(--muted); }
+.tlabel { position: absolute; top: 5.7rem; transform: translateX(-50%); font-family: var(--sans); font-size: .76rem; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+.spectrum figcaption { margin-top: .4rem; font-size: .92rem; font-style: italic; color: var(--muted); }
+
+/* Sections */
+main section {
+  padding: 2.5rem 0 2.75rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0;
+  max-width: var(--measure);
+}
+main section > h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--caps);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  text-transform: lowercase;
+}
+.body { display: grid; gap: 1.25rem; }
+.body p { text-wrap: pretty; }
+
+.entry h3 { margin: 0 0 .15rem; font-family: var(--caps); font-size: 1.1rem; font-weight: 400; letter-spacing: .015em; text-transform: lowercase; }
+
+/* Dated rows (CV) */
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
+.rows li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1.2rem; }
+.rows time, .rows .when { color: var(--muted); font-family: var(--sans); font-variant-numeric: lining-nums tabular-nums; font-size: .95rem; padding-top: .08rem; }
+.rows .what strong { font-weight: 700; }
+.rows .what .where { display: block; }
+.rows .what .note { display: block; color: var(--muted); font-size: 1.05rem; margin-top: .15rem; }
+
+/* Publications */
+.sub { margin: .2rem 0 .1rem; font-family: var(--caps); font-size: 1.05rem; letter-spacing: .015em; text-transform: lowercase; font-weight: 400; color: var(--muted); }
+.pubs { margin: 0; padding: 0 0 0 1.6rem; display: grid; gap: 1rem; }
+.pubs li { padding-left: .3rem; }
+.pubs li::marker { color: var(--muted); font-family: var(--sans); font-size: .9rem; }
+.pubs .title { display: block; }
+.pubs .authors { display: block; font-size: 1.05rem; color: var(--muted); }
+.pubs .authors .me { color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: .92em; }
+.pubs .venue { display: block; font-size: 1.05rem; }
+
+.more { font-size: 1.05rem; color: var(--muted); }
+.elsewhere { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-size: 1rem; }
+.mail a { font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 400; }
+
+footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: var(--measure); }
+
+/* Tablet and phone: sidebar becomes a header with a sticky menu row */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: contents; }
+  .ident {
+    grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 1.25rem;
+    background: var(--side);
+    padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 1.1rem;
+  }
+  .portrait { width: 5.5rem; }
+  .portrait .placeholder { font-size: 1.4rem; }
+  .sidebar h1 { font-size: 1.35rem; }
+  .menu-wrap {
+    position: sticky; top: 0; z-index: 2;
+    padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+    background: var(--side);
+    border-bottom: 1px solid var(--rule);
+    overflow-x: auto;
+  }
+  .menu { display: flex; gap: 1.25rem; white-space: nowrap; }
+  .menu a { padding: .7rem 0 .6rem; border-left: 0; border-bottom: 2px solid transparent; font-size: 1rem; }
+  .menu a[aria-current="true"] { border-bottom-color: var(--accent); }
+  .side-links { display: none; }
+  .content { padding-top: 2.5rem; max-width: none; }
+  main section { scroll-margin-top: 3rem; }
+}
+@media (max-width: 760px) {
+  .rows li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .blabel { font-size: .78rem; }
+  .tlabel { font-size: .72rem; }
+  .t-half { display: none; }
+}
+@media (max-width: 420px) {
+  .blabel.vis { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="ident">
+      <figure class="portrait">
+        <img src="photo.jpg" alt="Fernando Abárzuza at a viewpoint over green hills and tea plantations" width="480" height="600">
+      </figure>
+      <div>
+        <h1>Fernando Abárzuza</h1>
+        <p class="role">Infrared instrumentation at IFAE<br>Didactics of mathematics at the University of Barcelona</p>
+      </div>
+    </div>
+    <nav class="menu-wrap" aria-label="Sections">
+      <ul class="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#cv">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="side-links">
+      <a href="mailto:fernando@abarzuza.net">fernando@abarzuza.net</a>
+      <a href="https://scholar.google.com/citations?user=R1LT-fMAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://orcid.org/0009-0008-3139-9778">ORCID</a>
+    </div>
+  </aside>
+
+  <div class="content">
+    <p class="lede">I work on infrared detectors and astronomical instrumentation at IFAE in Barcelona, and teach didactics of mathematics at the University of Barcelona.</p>
+
+    <figure class="spectrum" aria-label="Wavelength ranges of the detectors characterised, on a logarithmic scale from 0.4 to 20 micrometres: H2RG for ARRAKIHS, 0.8 to 2.5; VLWIR sensor for Athena, 0.8 to 16">
+      <div class="ruler" aria-hidden="true">
+        <span class="blabel vis">visible</span>
+        <span class="blabel swir">H2RG for ARRAKIHS, 0.8–2.5&#8239;µm</span>
+        <span class="blabel vlwir">VLWIR sensor for Athena, 0.8–16&#8239;µm</span>
+        <div class="axis"></div>
+        <div class="visible"></div>
+        <div class="band swir"></div>
+        <div class="band vlwir"></div>
+        <span class="tick t-half" style="left:5.70%"></span><span class="tlabel t-half" style="left:5.70%">0.5</span>
+        <span class="tick" style="left:23.42%"></span><span class="tlabel" style="left:23.42%">1</span>
+        <span class="tick" style="left:41.14%"></span><span class="tlabel" style="left:41.14%">2</span>
+        <span class="tick" style="left:64.56%"></span><span class="tlabel" style="left:64.56%">5</span>
+        <span class="tick" style="left:82.28%"></span><span class="tlabel" style="left:82.28%">10</span>
+        <span class="tick" style="left:99.9%"></span><span class="tlabel" style="left:97.6%">20&#8239;µm</span>
+      </div>
+      <figcaption>Wavelength ranges of the infrared sensors I characterise at IFAE, on a logarithmic scale.</figcaption>
+    </figure>
+
+  <main id="content">
+    <section id="about">
+      <h2>About</h2>
+      <div class="body">
+        <p>I am a predoctoral researcher at the Institut de Física d’Altes Energies (<a href="https://www.ifae.es">IFAE</a>) in Barcelona. I belong to the <a href="https://www.ifae.es/groups/cosmology/">Observational Cosmology group</a>, although my PhD focuses mainly on infrared detectors and astronomical instrumentation. I also teach didactics of mathematics at the <a href="https://web.ub.edu/ca/web/facultat-educacio/la-facultat">Faculty of Education</a> of the University of Barcelona.</p>
+        <p>My path has run through aerospace engineering, air traffic control, mathematics education and astrophysics. Outside work I am drawn to transport systems (trains above all), typography and the piano.</p>
+      </div>
+    </section>
+
+    <section id="now">
+      <h2>Now</h2>
+      <div class="body">
+        <div class="entry">
+          <h3>Research</h3>
+          <p>I carry out the ground electro-optical characterisation of the <a href="https://ui.adsabs.harvard.edu/abs/2011ASPC..437..383B/abstract">H2RG</a> sensor for the <a href="https://www.arrakihs-mission.eu/">ARRAKIHS</a> space telescope, an ESA F-class mission aimed at obtaining unprecedented observations of galaxy halos. I also characterise very-long-wavelength infrared sensors for the Athena project, in the context of atmospheric monitoring.</p>
+        </div>
+        <div class="entry">
+          <h3>Teaching</h3>
+          <p>I am an associate lecturer at the <a href="https://web.ub.edu/ca/web/facultat-educacio/la-facultat">Faculty of Education</a> of the University of Barcelona, where I teach third-year students the fundamentals of didactics of mathematics for early years and primary education.</p>
+        </div>
+        <div class="entry">
+          <h3>Consulting</h3>
+          <p>I collaborate with the <a href="http://ttt.iac.es">Two-meter Twin Telescope</a> (TTT), a new array of 2&#8239;m and 80&#8239;cm telescopes at the Teide Observatory, operated by <a href="http://lightbridges.es">Light Bridges</a>, a new actor in the public–private research ecosystem of the Canary Islands.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="body">
+        <h3 class="sub">Articles</h3>
+        <ol class="pubs" reversed>
+          <li>
+            <span class="title">On the rotation of M-type asteroids: statistical evidence for higher rotation rates</span>
+            <span class="authors"><span class="me">Abárzuza, F.</span>, Pinilla-Alonso, N., Serra-Ricart, M., Álvarez-Iglesias, S. &amp; Alarcón, M.&#8239;R.</span>
+            <span class="venue"><em>Icarus</em> 458, 117187 (2026). <a href="https://doi.org/10.1016/j.icarus.2026.117187">doi:10.1016/j.icarus.2026.117187</a></span>
+          </li>
+          <li>
+            <span class="title">Astronomical seeing prediction with machine learning</span>
+            <span class="authors"><span class="me">Abárzuza, F.</span>, Steele, I.&#8239;A., Jermak, H., Bento, J., Copley, D. &amp; Heffernan, D.</span>
+            <span class="venue"><em>Research Notes of the AAS</em> 9(2), 25 (2025). <a href="https://doi.org/10.3847/2515-5172/adb14f">doi:10.3847/2515-5172/adb14f</a></span>
+          </li>
+          <li>
+            <span class="title">Cometary activity detected on active asteroid P/2018 P3</span>
+            <span class="authors"><span class="me">Abárzuza, F.</span>, Lin, Z. &amp; Serra-Ricart, M.</span>
+            <span class="venue"><em>The Astronomer’s Telegram</em> 16405 (2024). <a href="https://www.astronomerstelegram.org/?read=16405">Read ATel #16405</a></span>
+          </li>
+        </ol>
+
+        <h3 class="sub">Conference contributions</h3>
+        <ol class="pubs" reversed>
+          <li>
+            <span class="title">Very long-wave infrared detector characterization and quantum efficiency reconstruction with Bayesian inference</span>
+            <span class="authors"><span class="me">Abárzuza, F.</span>, Jimenez, J., Padilla, C. &amp; Garcia, R.</span>
+            <span class="venue">Talk at <em>IR2026: Showcasing Science and Synergies in Thermal Infrared Astronomy</em>, Santiago, Chile (2026)</span>
+          </li>
+          <li>
+            <span class="title">The Two-meter Twin Telescope (TTT): a new way of doing science</span>
+            <span class="authors">Serra-Ricart, M., Rodríguez Alarcón, M., Licandro, J. &amp; <span class="me">Abárzuza, F.</span></span>
+            <span class="venue"><em>Europlanet Science Congress</em> (2024)</span>
+          </li>
+          <li>
+            <span class="title">New Robotic Telescope system progress towards critical design review</span>
+            <span class="authors">Copley, D., Ashley, R., Bates, S., Bento, J., Buntin, S., Copperwheat, C., … &amp; <span class="me">Abárzuza, F.</span></span>
+            <span class="venue"><em>Ground-based and Airborne Telescopes X</em>, Proc. SPIE 13094, 1533–1553 (2024)</span>
+          </li>
+          <li>
+            <span class="title">Pre-algebra: what does it mean? When can we start working on it?</span>
+            <span class="authors"><span class="me">Abárzuza, F.</span>, Caelles, M. &amp; Sabaté, F.</span>
+            <span class="venue"><em>XXIV ABEAM Mathematics Didactics Conference</em> (2022)</span>
+          </li>
+        </ol>
+        <p class="more">The complete list of my work is on <a href="https://scholar.google.com/citations?user=R1LT-fMAAAAJ&amp;hl=en">Google Scholar</a> and <a href="https://orcid.org/0009-0008-3139-9778">ORCID</a>.</p>
+      </div>
+    </section>
+
+    <section id="cv">
+      <h2>Experience</h2>
+      <div class="body">
+        <ul class="rows">
+          <li><span class="when">Present</span><span class="what"><strong>Predoctoral researcher</strong><span class="where">Institut de Física d’Altes Energies (IFAE), Barcelona</span></span></li>
+          <li><span class="when">Present</span><span class="what"><strong>Associate lecturer in didactics of mathematics</strong><span class="where">Faculty of Education, University of Barcelona</span><span class="note">Fundamentals of didactics of mathematics for third-year early years and primary education students.</span></span></li>
+          <li><span class="when">Until 2026</span><span class="what"><strong>Associate lecturer in mathematics</strong><span class="where">School of Architecture of the Vallès (<a href="https://etsav.upc.edu/">ETSAV</a>), Universitat Politècnica de Catalunya</span><span class="note">Calculus and geometry for first-year architecture students.</span></span></li>
+          <li><time>2023–2024</time><span class="what"><strong>Research fellow, ICEX VIVES scholarship</strong><span class="where">Light Bridges</span><span class="note">Eight months at the Institute of Astronomy, National Central University (Taiwan) and four at the Astrophysics Research Institute, Liverpool John Moores University.</span></span></li>
+          <li><time>2022–2023</time><span class="what"><strong>Mathematics teacher</strong><span class="where">Institut Ramon Fuster</span></span></li>
+          <li><time>2021–2023</time><span class="what"><strong>Mathematics didactics specialist</strong><span class="where">Innovamat</span><span class="note">Designed mathematically rich activities and implemented them in schools.</span></span></li>
+          <li><time>2018–2020</time><span class="what"><strong>Trainee air traffic controller</strong><span class="where">EUROCONTROL, Maastricht Upper Area Control Centre</span><span class="note">Student licence obtained at ENAC, Toulouse.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="body">
+        <ul class="rows">
+          <li><time>2025</time><span class="what"><strong>MSc in Astronomy and Astrophysics</strong><span class="where">Valencian International University (VIU), 8.6/10</span><span class="note">Thesis on metal asteroids: their rotation compared with other taxonomic families, with new light curves from the TTT summer 2025 campaign. <a href="https://drive.google.com/file/d/1rT_vHAvwgn-aO1BNZiuDiKaDfg22dYUp/view">Read the thesis</a></span></span></li>
+          <li><time>2021</time><span class="what"><strong>Master’s in Teacher Training, Mathematics</strong><span class="where">Universitat Autònoma de Barcelona, 9.2/10</span><span class="note">Thesis on the cognitive layers of 13–14-year-old students learning the Pythagorean theorem. <a href="https://drive.google.com/file/d/1plSmNSBJ4XVrrB8JBScfsSCvC_kYpAxr/view">Read the thesis</a></span></span></li>
+          <li><time>2018</time><span class="what"><strong>BEng in Aerospace Engineering, first class</strong><span class="where">University of Sheffield</span><span class="note">Final-year project on the interplay between airframe and engine dynamics for more robust control systems. <a href="https://drive.google.com/file/d/1gaEkkXYKhlaC0ilLbXci-1GtQt4Ci84F/view">Read the project</a></span></span></li>
+          <li><span class="when">Earlier</span><span class="what"><strong>International Baccalaureate</strong><span class="where">Aula Escola Europea, CiMs+CELLEX scholarship</span><span class="note">Bronze medal at the Catalan Physics Olympiad (2014), top 3% in the Catalan Math Kangaroo (2013) and a distinction in the university entrance exam (9.2/10).</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="body">
+        <p class="mail"><a href="mailto:fernando@abarzuza.net">fernando@abarzuza.net</a></p>
+        <p class="elsewhere"><a href="https://scholar.google.com/citations?user=R1LT-fMAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0008-3139-9778">ORCID 0009-0008-3139-9778</a></p>
+      </div>
+    </section>
+  </main>
+
+    <footer>Barcelona, November 2026</footer>
+  </div>
+</div>
+<script>
+/* Highlight the menu item of the section in view */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function set(id) {
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (byId[id]) byId[id].setAttribute('aria-current', 'true');
+  }
+  var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function update() {
+    var y = window.innerHeight * 0.3, current = sections[0].id;
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= y) current = sec.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1].id;
+    set(current);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
