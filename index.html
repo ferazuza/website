@@ -5,217 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fernando Abárzuza</title>
 <meta name="description" content="Fernando Abárzuza, predoctoral researcher in infrared detectors and astronomical instrumentation at IFAE, Barcelona.">
-<style>
-/* Equity (body), Concourse Caps C4 (headings) and Concourse (links, labels, highlights) by MB Type. Concourse 400 = T3, 500 = T4. */
-@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Equity"; src: url("fonts/equity_text_b_bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Concourse"; src: url("fonts/concourse_t3_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Equity Caps"; src: url("fonts/equity_caps_b_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Concourse Caps"; src: url("fonts/concourse_c4_regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Concourse"; src: url("fonts/concourse_t4_regular.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
-/* Layout: fixed left sidebar (photo, name, menu); reading column on the right. Stacks to one column on phones. */
-:root {
-  --paper: #F5F6F8;
-  --side: #ECEEF2;
-  --ink: #1D2331;
-  --muted: #5D6575;
-  --rule: #D7DBE2;
-  --accent: #A3142F;      /* infrared red: links, active menu item, detector bands */
-  --band: rgba(163, 20, 47, .14);
-  --tint: #DFE3E9;
-  --serif: "Equity", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --caps: "Concourse Caps", "Concourse", "Avenir Next", "Segoe UI", sans-serif;
-  --sans: "Concourse", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --sidebar: 21rem;
-  --measure: 40rem;
-  color-scheme: light only;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 1.55;
-  font-synthesis: none;
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  text-rendering: optimizeLegibility;
-}
-a { font-family: var(--sans); font-weight: 500; font-size: .92em; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-p { margin: 0; }
-
-.layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
-
-/* Sidebar */
-.sidebar {
-  position: sticky; top: 0; align-self: start;
-  height: 100vh; overflow-y: auto;
-  background: var(--side);
-  border-right: 1px solid var(--rule);
-  padding: 2.75rem 2rem 2rem 3.25rem;
-  display: flex; flex-direction: column; gap: 2rem;
-}
-.ident { display: grid; gap: 1.1rem; }
-.portrait { margin: 0; width: 100%; max-width: 13rem; aspect-ratio: 4 / 5; }
-.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
-.portrait .placeholder {
-  font-family: var(--sans);
-  width: 100%; height: 100%;
-  display: grid; place-items: center;
-  background: var(--tint);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  color: var(--muted);
-  font-size: 2.2rem; font-weight: 400; letter-spacing: .04em;
-}
-.sidebar h1 { margin: 0; font-family: "Equity Caps", var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.15; letter-spacing: .02em; text-transform: lowercase; text-wrap: balance; }
-.role { margin-top: .45rem; font-family: var(--sans); font-size: .92rem; line-height: 1.45; color: var(--muted); }
-
-.menu { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
-.menu a {
-  display: block;
-  padding: .28rem 0 .28rem .9rem;
-  border-left: 2px solid transparent;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 400;
-}
-.menu a:hover { color: var(--ink); }
-.menu a[aria-current="true"] { color: var(--ink); font-weight: 500; border-left-color: var(--accent); }
-
-.side-links { margin-top: auto; display: grid; gap: .2rem; font-size: 1rem; }
-.side-links a { font-weight: 400; }
-.side-links a { color: var(--muted); text-decoration: none; }
-.side-links a:hover { color: var(--accent); text-decoration: underline; }
-
-/* Content column */
-.content { padding: 4.5rem clamp(1.25rem, 5vw, 4.5rem) 0; max-width: calc(var(--measure) + 9rem); }
-.lede {
-  max-width: 34rem;
-  font-size: clamp(1.4rem, 2.4vw, 1.7rem);
-  line-height: 1.38;
-  text-wrap: pretty;
-}
-
-/* Wavelength ruler: log scale, 0.4–20 µm; x% = 100·log(λ/0.4)/log(50) */
-.spectrum { margin: 2.75rem 0 3rem; }
-.ruler { position: relative; height: 7rem; }
-.axis { position: absolute; left: 0; right: 0; top: 5rem; border-top: 1px solid var(--muted); }
-.visible {
-  position: absolute; top: calc(5rem - 1px); height: 3px; left: 0; width: 14.3%;
-  background: linear-gradient(90deg, #6b4fd8, #2f7fe0, #2fae6a, #e4c22a, #e8742a, #d23a2a);
-  opacity: .85;
-}
-.band { position: absolute; height: 1.15rem; left: 17.72%; background: var(--band); border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-.band.swir { top: 1.2rem; width: calc(46.84% - 17.72%); }
-.band.vlwir { top: 3.6rem; width: calc(94.30% - 17.72%); }
-.blabel { position: absolute; left: 17.72%; font-family: var(--sans); font-size: .82rem; line-height: 1.2; white-space: nowrap; color: var(--ink); }
-.blabel.swir { top: 0; }
-.blabel.vlwir { top: 2.4rem; }
-.blabel.vis { left: 0; top: 3.85rem; color: var(--muted); }
-.tick { position: absolute; top: 5rem; height: .45rem; border-left: 1px solid var(--muted); }
-.tlabel { position: absolute; top: 5.7rem; transform: translateX(-50%); font-family: var(--sans); font-size: .76rem; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
-.spectrum figcaption { margin-top: .4rem; font-size: .92rem; font-style: italic; color: var(--muted); }
-
-/* Sections */
-main section {
-  padding: 2.5rem 0 2.75rem;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 0;
-  max-width: var(--measure);
-}
-main section > h2 {
-  margin: 0 0 1.25rem;
-  font-family: var(--caps);
-  font-size: 1.55rem;
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: .015em;
-  text-transform: lowercase;
-}
-.body { display: grid; gap: 1.25rem; }
-.body p { text-wrap: pretty; }
-
-.entry h3 { margin: 0 0 .15rem; font-family: var(--caps); font-size: 1.1rem; font-weight: 400; letter-spacing: .015em; text-transform: lowercase; }
-
-/* Dated rows (CV) */
-.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
-.rows li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1.2rem; }
-.rows time, .rows .when { color: var(--muted); font-family: var(--sans); font-variant-numeric: lining-nums tabular-nums; font-size: .95rem; padding-top: .08rem; }
-.rows .what strong { font-weight: 700; }
-.rows .what .where { display: block; }
-.rows .what .note { display: block; color: var(--muted); font-size: 1.05rem; margin-top: .15rem; }
-
-/* Publications */
-.sub { margin: .2rem 0 .1rem; font-family: var(--caps); font-size: 1.05rem; letter-spacing: .015em; text-transform: lowercase; font-weight: 400; color: var(--muted); }
-.pubs { margin: 0; padding: 0 0 0 1.6rem; display: grid; gap: 1rem; }
-.pubs li { padding-left: .3rem; }
-.pubs li::marker { color: var(--muted); font-family: var(--sans); font-size: .9rem; }
-.pubs .title { display: block; }
-.pubs .authors { display: block; font-size: 1.05rem; color: var(--muted); }
-.pubs .authors .me { color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: .92em; }
-.pubs .venue { display: block; font-size: 1.05rem; }
-
-.more { font-size: 1.05rem; color: var(--muted); }
-.elsewhere { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-size: 1rem; }
-.mail a { font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 400; }
-
-footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: var(--measure); }
-
-/* Tablet and phone: sidebar becomes a header with a sticky menu row */
-@media (max-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { display: contents; }
-  .ident {
-    grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 1.25rem;
-    background: var(--side);
-    padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 1.1rem;
-  }
-  .portrait { width: 5.5rem; }
-  .portrait .placeholder { font-size: 1.4rem; }
-  .sidebar h1 { font-size: 1.35rem; }
-  .menu-wrap {
-    position: sticky; top: 0; z-index: 2;
-    padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-    background: var(--side);
-    border-bottom: 1px solid var(--rule);
-    overflow-x: auto;
-  }
-  .menu { display: flex; gap: 1.25rem; white-space: nowrap; }
-  .menu a { padding: .7rem 0 .6rem; border-left: 0; border-bottom: 2px solid transparent; font-size: 1rem; }
-  .menu a[aria-current="true"] { border-bottom-color: var(--accent); }
-  .side-links { display: none; }
-  .content { padding-top: 2.5rem; max-width: none; }
-  main section { scroll-margin-top: 3rem; }
-}
-@media (max-width: 760px) {
-  .rows li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
-  .blabel { font-size: .78rem; }
-  .tlabel { font-size: .72rem; }
-  .t-half { display: none; }
-}
-@media (max-width: 420px) {
-  .blabel.vis { display: none; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="layout">
+<!-- sidebar:start -->
   <aside class="sidebar">
     <div class="ident">
       <figure class="portrait">
         <img src="photo.jpg" alt="Fernando Abárzuza at a viewpoint over green hills and tea plantations" width="480" height="600">
       </figure>
       <div>
-        <h1>Fernando Abárzuza</h1>
+        <h1 class="name">Fernando Abárzuza</h1>
         <p class="role">Infrared instrumentation at IFAE<br>Didactics of mathematics at the University of Barcelona</p>
       </div>
     </div>
@@ -235,29 +36,9 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: v
       <a href="https://orcid.org/0009-0008-3139-9778" target="_blank" rel="noopener noreferrer">ORCID</a>
     </div>
   </aside>
+<!-- sidebar:end -->
 
   <div class="content">
-    <p class="lede">I work on infrared detectors and astronomical instrumentation at IFAE in Barcelona, and teach didactics of mathematics at the University of Barcelona.</p>
-
-    <figure class="spectrum" aria-label="Wavelength ranges of the detectors characterised, on a logarithmic scale from 0.4 to 20 micrometres: H2RG for ARRAKIHS, 0.8 to 2.5; VLWIR sensor for Athena, 0.8 to 16">
-      <div class="ruler" aria-hidden="true">
-        <span class="blabel vis">visible</span>
-        <span class="blabel swir">H2RG for ARRAKIHS, 0.8–2.5&#8239;µm</span>
-        <span class="blabel vlwir">VLWIR sensor for Athena, 0.8–16&#8239;µm</span>
-        <div class="axis"></div>
-        <div class="visible"></div>
-        <div class="band swir"></div>
-        <div class="band vlwir"></div>
-        <span class="tick t-half" style="left:5.70%"></span><span class="tlabel t-half" style="left:5.70%">0.5</span>
-        <span class="tick" style="left:23.42%"></span><span class="tlabel" style="left:23.42%">1</span>
-        <span class="tick" style="left:41.14%"></span><span class="tlabel" style="left:41.14%">2</span>
-        <span class="tick" style="left:64.56%"></span><span class="tlabel" style="left:64.56%">5</span>
-        <span class="tick" style="left:82.28%"></span><span class="tlabel" style="left:82.28%">10</span>
-        <span class="tick" style="left:99.9%"></span><span class="tlabel" style="left:97.6%">20&#8239;µm</span>
-      </div>
-      <figcaption>Wavelength ranges of the infrared sensors I characterise at IFAE, on a logarithmic scale.</figcaption>
-    </figure>
-
   <main id="content">
     <section id="about">
       <h2>About</h2>
@@ -266,6 +47,78 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: v
         <p>My path has run through aerospace engineering, air traffic control, mathematics education and astrophysics. Outside work I am drawn to transport systems (trains above all), typography and the piano.</p>
       </div>
     </section>
+
+    <figure class="detectors">
+      <div class="det-grid">
+        <svg class="xsec" viewBox="0 0 250 350" role="img" aria-label="Infrared light from a brown dwarf and from clouds of cosmic dust travels down to a hybrid infrared detector: a mercury cadmium telluride absorber layer whose pixels are connected through indium bumps to a silicon readout chip.">
+          <defs>
+            <radialGradient id="bd-core" cx=".42" cy=".4" r=".65">
+              <stop offset="0" stop-color="#c8643a"/><stop offset=".55" stop-color="#8a3320"/><stop offset="1" stop-color="#4a1a12"/>
+            </radialGradient>
+            <radialGradient id="bd-glow">
+              <stop offset="0" stop-color="#b8432e" stop-opacity=".35"/><stop offset="1" stop-color="#b8432e" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="dust-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <circle class="sky-star" cx="70" cy="18" r="1.1"/><circle class="sky-star" cx="104" cy="30" r="0.9"/><circle class="sky-star" cx="12" cy="74" r="0.9"/><circle class="sky-star" cx="118" cy="60" r="1.2"/><circle class="sky-star" cx="52" cy="128" r="0.8"/><circle class="sky-star" cx="8" cy="118" r="1"/>
+          <g class="sky-dust" filter="url(#dust-blur)">
+            <ellipse cx="66" cy="96" rx="40" ry="15" transform="rotate(-14 66 96)"/>
+            <ellipse cx="94" cy="86" rx="24" ry="12" transform="rotate(10 94 86)"/>
+            <ellipse cx="46" cy="104" rx="20" ry="9"/>
+            <ellipse cx="80" cy="108" rx="26" ry="7" class="dense"/>
+          </g>
+          <circle cx="28" cy="34" r="30" fill="url(#bd-glow)"/>
+          <circle cx="28" cy="34" r="13" fill="url(#bd-core)"/>
+          <text class="xs-label" x="132" y="38">brown dwarf</text>
+          <text class="xs-label" x="132" y="96">dust clouds</text>
+          <text class="xs-note" x="132" y="112">both glow in the infrared</text>
+          <path class="xs-photon" d="M28,56 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 L28,204"/><path class="xs-head" d="M24,200 L28,207 L32,200"/><path class="xs-photon" d="M62,124 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 L62,204"/><path class="xs-head" d="M58,200 L62,207 L66,200"/><path class="xs-photon" d="M96,118 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 q-4,3 0,6 q4,3 0,6 L96,204"/><path class="xs-head" d="M92,200 L96,207 L100,200"/>
+          <text class="xs-label" x="132" y="186">infrared light</text>
+          <rect class="xs-absorber" x="0" y="214" width="120" height="54" rx="2"/>
+          <rect class="xs-diode" x="6" y="254" width="16" height="10" rx="2"/><rect class="xs-diode" x="29" y="254" width="16" height="10" rx="2"/><rect class="xs-diode" x="52" y="254" width="16" height="10" rx="2"/><rect class="xs-diode" x="75" y="254" width="16" height="10" rx="2"/><rect class="xs-diode" x="98" y="254" width="16" height="10" rx="2"/>
+          <text class="xs-label" x="132" y="236">HgCdTe absorber</text>
+          <text class="xs-note" x="132" y="252">one diode per pixel</text>
+          <rect class="xs-bump" x="8" y="274" width="12" height="14" rx="5"/><rect class="xs-bump" x="31" y="274" width="12" height="14" rx="5"/><rect class="xs-bump" x="54" y="274" width="12" height="14" rx="5"/><rect class="xs-bump" x="77" y="274" width="12" height="14" rx="5"/><rect class="xs-bump" x="100" y="274" width="12" height="14" rx="5"/>
+          <text class="xs-label" x="132" y="285">indium bumps</text>
+          <rect class="xs-roic" x="0" y="296" width="120" height="44" rx="2"/>
+          <path class="xs-circuit" d="M10,318 h18 v10 h24 v-16 h26 v12 h32"/>
+          <text class="xs-label" x="132" y="316">silicon readout</text>
+          <text class="xs-note" x="132" y="332">(ROIC)</text>
+        </svg>
+        <div class="qe">
+          <div class="qe-plot">
+            <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="vis" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#6b4fd8"/><stop offset=".25" stop-color="#2f7fe0"/><stop offset=".5" stop-color="#2fae6a"/>
+                  <stop offset=".7" stop-color="#e4c22a"/><stop offset=".85" stop-color="#e8742a"/><stop offset="1" stop-color="#d23a2a"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="160.7" height="560" fill="url(#vis)" opacity=".10"/>
+              <rect x="0" y="553" width="160.7" height="7" fill="url(#vis)" opacity=".85"/>
+              <line class="qe-grid" x1="0" y1="140" x2="1000" y2="140"/>
+              <line class="qe-grid" x1="0" y1="280" x2="1000" y2="280"/>
+              <line class="qe-grid" x1="0" y1="420" x2="1000" y2="420"/>
+              <line class="qe-grid" x1="57.0" y1="0" x2="57.0" y2="560"/><line class="qe-grid" x1="234.2" y1="0" x2="234.2" y2="560"/><line class="qe-grid" x1="411.4" y1="0" x2="411.4" y2="560"/><line class="qe-grid" x1="645.6" y1="0" x2="645.6" y2="560"/><line class="qe-grid" x1="822.8" y1="0" x2="822.8" y2="560"/>
+              <path class="qe-area vlwir" d="M177.2,560.0 L177.2,392.0 C186.7,384.5 207.4,364.0 234.2,347.2 C261.0,330.4 298.8,308.0 337.9,291.2 C376.9,274.4 426.7,258.5 468.4,246.4 C510.2,234.3 544.7,225.9 588.6,218.4 C632.5,210.9 688.5,204.4 731.6,201.6 C774.7,198.8 819.2,197.9 847.2,201.6 C875.2,205.3 886.3,209.1 899.5,224.0 C912.7,238.9 919.8,253.9 926.5,291.2 C933.2,328.5 935.9,403.2 939.7,448.0 C943.5,492.8 947.7,541.3 949.3,560.0 L949.3,560 L177.2,560 Z"/>
+              <path class="qe-area h2rg" d="M177.2,560.0 L177.2,212.8 C182.2,203.5 193.7,173.6 207.3,156.8 C220.9,140.0 236.8,124.1 258.6,112.0 C280.4,99.9 312.4,89.6 337.9,84.0 C363.3,78.4 393.2,77.5 411.4,78.4 C429.6,79.3 438.5,65.3 447.1,89.6 C455.8,113.9 458.9,156.8 463.3,224.0 C467.7,291.2 470.2,436.8 473.5,492.8 C476.9,548.8 481.7,548.8 483.3,560.0 L483.3,560 L177.2,560 Z"/>
+              <path class="qe-line vlwir" d="M177.2,560.0 L177.2,392.0 C186.7,384.5 207.4,364.0 234.2,347.2 C261.0,330.4 298.8,308.0 337.9,291.2 C376.9,274.4 426.7,258.5 468.4,246.4 C510.2,234.3 544.7,225.9 588.6,218.4 C632.5,210.9 688.5,204.4 731.6,201.6 C774.7,198.8 819.2,197.9 847.2,201.6 C875.2,205.3 886.3,209.1 899.5,224.0 C912.7,238.9 919.8,253.9 926.5,291.2 C933.2,328.5 935.9,403.2 939.7,448.0 C943.5,492.8 947.7,541.3 949.3,560.0"/>
+              <path class="qe-line h2rg" d="M177.2,560.0 L177.2,212.8 C182.2,203.5 193.7,173.6 207.3,156.8 C220.9,140.0 236.8,124.1 258.6,112.0 C280.4,99.9 312.4,89.6 337.9,84.0 C363.3,78.4 393.2,77.5 411.4,78.4 C429.6,79.3 438.5,65.3 447.1,89.6 C455.8,113.9 458.9,156.8 463.3,224.0 C467.7,291.2 470.2,436.8 473.5,492.8 C476.9,548.8 481.7,548.8 483.3,560.0"/>
+              <line class="qe-axis" x1="0" y1="560" x2="1000" y2="560"/>
+            </svg>
+            <span class="qe-y" style="top:0">100%</span>
+            <span class="qe-y" style="top:50%">50%</span>
+            <span class="qe-label h2rg" style="left:20.5%;top:3%">H2RG for ARRAKIHS</span>
+            <span class="qe-label vlwir" style="left:57%;top:24%">VLWIR sensor for Athena</span>
+            <span class="qe-vis">visible</span>
+          </div>
+          <div class="qe-x" aria-hidden="true"><span class="qe-tick t-half" style="left:5.7%">0.5</span><span class="qe-tick " style="left:23.42%">1</span><span class="qe-tick " style="left:41.14%">2</span><span class="qe-tick " style="left:64.56%">5</span><span class="qe-tick " style="left:82.28%">10</span><span class="qe-tick t-end" style="left:100.0%">20&#8239;µm</span></div>
+          <p class="qe-xtitle">Wavelength</p>
+        </div>
+      </div>
+      <figcaption>Illustrative, not measured. Left: cold objects such as brown dwarfs and interstellar dust shine mostly in the infrared; a hybrid detector such as the H2RG collects that light, where a mercury cadmium telluride layer absorbs the light and indium bumps connect each pixel to a silicon readout chip. Right: quantum efficiency, the share of incoming photons each detector turns into signal, across wavelength.</figcaption>
+    </figure>
+
 
     <section id="now">
       <h2>Now</h2>
@@ -377,7 +230,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-family: v
 <script>
 /* Highlight the menu item of the section in view */
 (function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.menu a[href^="#"]'));
   var byId = {};
   links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
   function set(id) {
